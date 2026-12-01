@@ -5,7 +5,7 @@ const EMPTY := -1
 const CHEST := 1
 const EXIT := 3
 const PRESSURE_PLATE := 4
-const PLATE_DOOR := 5
+const PLATE_DOOR := 2
 const INTERACTION_DATA := "chests"
 
 var removed_cells: Array = []
@@ -22,7 +22,7 @@ func _ready() -> void:
 			_door_cell = cell
 			_door_source_id = get_cell_source_id(cell)
 			_door_atlas_coords = get_cell_atlas_coords(cell)
-			_door_alternative = get_cell_alternative_tile(cell)
+			_door_alternative = -1
 			break
 
 
