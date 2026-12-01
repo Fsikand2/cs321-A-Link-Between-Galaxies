@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bix3l1pi0qcnc"]
+
+[ext_resource type="Script" uid="uid://luwsaiyg21ow" path="res://scripts/pressure_plate.gd" id="1_ct5vs"]
+[ext_resource type="AudioStream" uid="uid://cbaawrf828sm3" path="res://assets/sound/button_click.mp3" id="2_xtofl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fk3sj"]
+
+[node name="PressurePlate" type="Area2D" unique_id=1786492415 groups=["plate_weight", "pushable"]]
+collision_mask = 9
+script = ExtResource("1_ct5vs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652674528]
+shape = SubResource("RectangleShape2D_fk3sj")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1175345863]
+stream = ExtResource("2_xtofl")

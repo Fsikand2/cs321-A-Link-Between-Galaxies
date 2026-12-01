@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dum185mvn4ir5"]
+
+[ext_resource type="Texture2D" uid="uid://tu47r2k2bm7e" path="res://assets/images/CosmicLilac_Tiles.png" id="1_fygij"]
+[ext_resource type="Script" uid="uid://bpkdf50yiv6ay" path="res://scripts/moveable_object.gd" id="1_ydql4"]
+[ext_resource type="AudioStream" uid="uid://y7v0l31fxxf3" path="res://assets/sound/moving-stone.mp3" id="3_bnws3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtofl"]
+atlas = ExtResource("1_fygij")
+region = Rect2(160, 16, 16, 32)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r34r6"]
+radius = 6.0
+height = 14.0
+
+[node name="Moveable_Object" type="RigidBody2D" unique_id=1056295435 groups=["plate_weight", "pushable"]]
+collision_layer = 8
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 8.0
+script = ExtResource("1_ydql4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2034301972]
+texture = SubResource("AtlasTexture_xtofl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2128543463]
+position = Vector2(0, 7)
+shape = SubResource("CapsuleShape2D_r34r6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=490151910 groups=["plate_weight", "pushable"]]
+stream = ExtResource("3_bnws3")

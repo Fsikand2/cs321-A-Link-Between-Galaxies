@@ -256,8 +256,10 @@ bg_color = Color(0, 0, 1, 1)
 [sub_resource type="StyleBoxFlat" id="PlayerFill"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Player" type="CharacterBody2D" unique_id=512604986]
+[node name="Player" type="CharacterBody2D" unique_id=512604986 groups=["plate_weight"]]
 position = Vector2(624, 384)
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("1_3mip4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=493370208]
@@ -466,6 +468,11 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 text = "Equip"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1712523661]
+position = Vector2(0, 3)
+target_position = Vector2(5, 0)
+collision_mask = 8
 
 [connection signal="body_entered" from="LocalHitRange" to="." method="_on_local_hit_range_body_entered"]
 [connection signal="pressed" from="PlayerHUD/DeathScreen/CenterContainer/VBoxContainer/MenuButton" to="." method="_on_button_pressed"]

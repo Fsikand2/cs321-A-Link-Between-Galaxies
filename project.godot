@@ -29,6 +29,8 @@ window/size/viewport_height=720
 
 player=""
 encounter_enemies=""
+pushable=""
+plate_weight=""
 
 [input]
 

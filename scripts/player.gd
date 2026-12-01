@@ -19,7 +19,14 @@ var is_game_over = false
 
 @export var projectile_scene: PackedScene
 @export var shoot_cooldown: float = 2.0
+@export var crate_push_force: float = 650.0
+@export var crate_grab_reach: float = 18.0
+@export var crate_release_distance: float = 28.0
+@export var crate_pull_force: float = 650.0
 
+@onready var crate_grab_ray: RayCast2D = $RayCast2D
+
+var grabbed_crate: RigidBody2D
 var shoot_timer: float = 0.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -38,6 +45,39 @@ var shoot_timer: float = 0.0
 func equip_item(item: Item):
 	equipped_item.texture = item.icon
 	texture_rect.texture = item.icon
+	
+func _update_crate_grab() -> bool:
+	if not Input.is_action_pressed("interact"):
+		grabbed_crate = null
+		return false
+
+	if Input.is_action_just_pressed("interact"):
+		crate_grab_ray.target_position = look_at_dir.normalized() * crate_grab_reach
+		crate_grab_ray.force_raycast_update()
+
+		var crate := crate_grab_ray.get_collider() as RigidBody2D
+		if crate != null and crate.is_in_group("pushable"):
+			grabbed_crate = crate
+
+	return is_instance_valid(grabbed_crate)
+
+
+func _pull_grabbed_crate(intended_velocity: Vector2) -> void:
+	if not is_instance_valid(grabbed_crate):
+		return
+
+	var toward_player := global_position - grabbed_crate.global_position
+	if toward_player.length() > crate_release_distance:
+		grabbed_crate = null
+		return
+
+	var pull_direction := toward_player.normalized()
+	var pull_amount := intended_velocity.normalized().dot(pull_direction)
+
+	if pull_amount > 0.0:
+		grabbed_crate.apply_central_force(
+			pull_direction * crate_pull_force * pull_amount
+		)
 
 func _ready() -> void:
 	$PlayerHUD/PlayerInfo/HealthBar.max_value = MAX_HEALTH
@@ -62,19 +102,42 @@ func process_attack():
 		hitbox_shape.disabled = false
 		await get_tree().create_timer(0.15).timeout
 		hitbox_shape.disabled = true
+		
+func _push_crates(intended_velocity: Vector2) -> void:
+	var pushed: Dictionary = {}
+
+	for index in range(get_slide_collision_count()):
+		var collision := get_slide_collision(index)
+		var crate := collision.get_collider() as RigidBody2D
+
+		if crate == null or not crate.is_in_group("pushable") or pushed.has(crate):
+			continue
+
+		var push_direction := -collision.get_normal()
+		var push_amount := intended_velocity.normalized().dot(push_direction)
+		if push_amount > 0.0:
+			crate.apply_central_force(push_direction * crate_push_force * push_amount)
+			if crate.has_method("mark_pushed"):
+				crate.call("mark_pushed")
+			pushed[crate] = true
 
 func _physics_process(delta: float) -> void:
 	if is_game_over:
 		return
-
+		
+	if not _update_crate_grab():
+		process_interaction()
 	update_movement()
-	process_interaction()
+	
 	if is_game_over:
 		return
 	
 	process_attack()
 	update_shooting(delta)
+	var intended_velocity := velocity
 	move_and_slide()
+	_push_crates(intended_velocity)
+	_pull_grabbed_crate(intended_velocity)
 
 
 func update_shooting(delta: float) -> void:
@@ -156,16 +219,14 @@ func process_interaction() -> void:
 	if decoration == null:
 		return
 
-	var underfoot := decoration.cell_at(global_position)
-	if decoration.kind_at(underfoot) == DungeonTiles.PRESSURE_PLATE:
-		press_plate(underfoot)
-
 	var ahead := decoration.cell_at(global_position + look_at_dir * INTERACTION_DISTANCE)
 	var kind := decoration.kind_at(ahead)
+
 	if kind == DungeonTiles.EXIT:
 		game_over()
 		return
-	if kind == DungeonTiles.EMPTY or not Input.is_action_just_pressed("interact"):
+
+	if not Input.is_action_just_pressed("interact"):
 		return
 
 	match kind:
@@ -173,15 +234,10 @@ func process_interaction() -> void:
 			keys += 1
 			decoration.remove_cell(ahead)
 			pickup_success.play()
-		DungeonTiles.PRESSURE_PLATE:
-			press_plate(ahead)
+		DungeonTiles.EMPTY, DungeonTiles.PRESSURE_PLATE:
+			return
 		_:
 			failure.play()
-
-
-func press_plate(cell: Vector2i) -> void:
-	decoration.press_plate(cell)
-	pickup_success.play()
 
 
 func update_movement() -> void:

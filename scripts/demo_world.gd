@@ -11,8 +11,13 @@ const MENU_SCENE := "res://scenes/home_menu.tscn"
 @onready var status: Label = $GlobalHUD/Root/Status/Row/StatusLabel
 @onready var save_error: AcceptDialog = $SaveError
 
+@onready var pressure_plate: Area2D = $PressurePlate
+@onready var pressure_plate_2: Area2D = $PressurePlate2
+
 var defeated_enemies: Array[String] = []
+var active_plates: Array[bool] = [false, false]
 var remaining_enemies := 0
+var plate_door_unlocked := false
 
 
 func _ready() -> void:
@@ -39,6 +44,13 @@ func _ready() -> void:
 	if remaining_enemies == 0 and not defeated_enemies.is_empty():
 		_spawn_reward()
 
+func update_door() -> void:
+	if plate_door_unlocked:
+		return
+
+	if active_plates[0] and active_plates[1]:
+		plate_door_unlocked = true
+		decoration.set_plate_door_open(true)
 
 func _exit_tree() -> void:
 	get_tree().auto_accept_quit = true
@@ -90,3 +102,13 @@ func _on_enemy_died(enemy_id: String) -> void:
 func _spawn_reward() -> void:
 	if [REWARD_CELL.x, REWARD_CELL.y] not in decoration.removed_cells:
 		decoration.set_cell(REWARD_CELL, 0, REWARD_ATLAS_COORDS)
+
+
+func _on_pressure_plate_pressed_changed(is_pressed: bool) -> void:
+	active_plates[0] = is_pressed
+	update_door()
+
+
+func _on_pressure_plate_2_pressed_changed(is_pressed: bool) -> void:
+	active_plates[1] = is_pressed
+	update_door()
