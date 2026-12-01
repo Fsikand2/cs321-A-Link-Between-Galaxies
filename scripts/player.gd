@@ -2,70 +2,115 @@ extends CharacterBody2D
 
 const SPEED = 50.0
 const MAX_HEALTH := 3
+const MAX_MAGIC := 100
+const SHOT_COST := 20
+const INTERACTION_DISTANCE := 16.0
+
+signal keys_changed(count: int)
+
 var health := MAX_HEALTH
-var keys = 0;
+var magic := MAX_MAGIC
+var keys := 0:
+	set(value):
+		keys = value
+		keys_changed.emit(keys)
 var look_at_dir := Vector2.DOWN
 var is_game_over = false
-var removed_cells: Array = []
 
 @export var projectile_scene: PackedScene
-@export var shoot_cooldown: float = 0.3
+@export var shoot_cooldown: float = 2.0
 
 var shoot_timer: float = 0.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var decoration: TileMapLayer = $"../Decoration"
+@export var decoration: DungeonTiles
 @onready var pickup_success: AudioStreamPlayer2D = $Pickup_Success
 @onready var failure: AudioStreamPlayer2D = $failure
-@onready var v_box_container: VBoxContainer = $Camera2D/VBoxContainer
+
+@onready var death_screen: Control = $PlayerHUD/DeathScreen
+@onready var score_label: Label = $PlayerHUD/DeathScreen/CenterContainer/VBoxContainer/ScoreLabel
+@onready var menu_button: Button = $PlayerHUD/DeathScreen/CenterContainer/VBoxContainer/MenuButton
+@onready var equipped_item: Sprite2D = $EquippedItem
+@onready var texture_rect: TextureRect = $PlayerHUD/SelectedItem/TextureRect
+@onready var hitbox_shape: CollisionShape2D = $LocalHitRange/CollisionShape2D
 
 
-@onready var death_screen: Control = $Vitals/DeathScreen
-@onready var score_label: Label = $Vitals/DeathScreen/CenterContainer/VBoxContainer/ScoreLabel
-@onready var menu_button: Button = $Vitals/DeathScreen/CenterContainer/VBoxContainer/MenuButton
-
+func equip_item(item: Item):
+	equipped_item.texture = item.icon
+	texture_rect.texture = item.icon
 
 func _ready() -> void:
-	$Vitals/HealthBar.max_value = MAX_HEALTH
+	$PlayerHUD/PlayerInfo/HealthBar.max_value = MAX_HEALTH
+	hitbox_shape.disabled = true
+	
+	Inventory.add_item(
+		preload("res://assets/items/FireWand.tres")
+	)
+	Inventory.add_item(
+		preload("res://assets/items/Sword.tres")
+	)
 	set_health(MAX_HEALTH)
-	if not SaveGame.data_to_load.is_empty():
-		load_data(SaveGame.data_to_load)
-	SaveGame.data_to_load = {}
+	set_magic(MAX_MAGIC)
+	
+func process_attack():
+	if Inventory.equipped_Item == null:
+		return
+	if Inventory.equipped_Item.ranged:
+		return
+	if Input.is_action_just_pressed("shoot"):
+		hitbox_shape.position = look_at_dir * 16
+		hitbox_shape.disabled = false
+		await get_tree().create_timer(0.15).timeout
+		hitbox_shape.disabled = true
 
 func _physics_process(delta: float) -> void:
-	if is_game_over == true:
-		return;
-	
+	if is_game_over:
+		return
+
+	update_movement()
 	process_interaction()
 	if is_game_over:
 		return
 	
-	if shoot_timer > 0:
-		shoot_timer -= delta
-
-	if Input.is_action_pressed("shoot") and shoot_timer <= 0:
-		shoot()
-		shoot_timer = shoot_cooldown
-		
-	process_movement()
-		
+	process_attack()
+	update_shooting(delta)
 	move_and_slide()
-	
-func shoot():
-	if projectile_scene == null:
+
+
+func update_shooting(delta: float) -> void:
+	if(Inventory.equipped_Item == null || !Inventory.equipped_Item.ranged):
+		return
+	shoot_timer = maxf(shoot_timer - delta, 0.0)
+	if shoot_timer > 0.0 or not Input.is_action_pressed("shoot"):
 		return
 
-	var projectile = projectile_scene.instantiate()
+	shoot_timer = shoot_cooldown
+	if magic < SHOT_COST:
+		failure.play()
+	elif projectile_scene != null && Inventory.equipped_Item:
+		shoot()
 
-	get_parent().add_child(projectile)
 
-	projectile.global_position = global_position + look_at_dir * 16
-	projectile.direction = look_at_dir.normalized()
-	
+func shoot() -> void:
+	var projectile := projectile_scene.instantiate() as Node2D
+	var world := get_parent() as Node2D
+	if Inventory.equipped_Item:
+		projectile.damage = Inventory.equipped_Item.damage
+	projectile.direction = look_at_dir
+	projectile.position = world.to_local(global_position + look_at_dir * INTERACTION_DISTANCE)
+	world.add_child(projectile)
+	set_magic(magic - SHOT_COST)
+
+
 func set_health(amount: int) -> void:
 	health = clampi(amount, 0, MAX_HEALTH)
-	$Vitals/HealthBar.value = health
-	$Vitals/HealthLabel.text = "HP  %d / %d" % [health, MAX_HEALTH]
+	$PlayerHUD/PlayerInfo/HealthBar.value = health
+	$PlayerHUD/PlayerInfo/HealthLabel.text = "HP  %d / %d" % [health, MAX_HEALTH]
+
+func set_magic(amount: int) -> void:
+	magic = clampi(amount, 0, MAX_MAGIC)
+	$PlayerHUD/PlayerInfo/MagicBar.value = magic
+	$PlayerHUD/PlayerInfo/MagicLabel.text = "MAGIC  %d / %d" % [magic, MAX_MAGIC]
 
 func take_damage(amount: int) -> void:
 	if is_game_over or amount <= 0:
@@ -86,119 +131,86 @@ func game_over() -> void:
 	menu_button.grab_focus()
 
 
-func save_data() -> bool:
-	var data = {
+func save_snapshot() -> Dictionary:
+	return {
 		"health": health,
+		"magic": magic,
 		"keys": keys,
 		"position_x": global_position.x,
 		"position_y": global_position.y,
-		"removed_cells": removed_cells,
+		"removed_cells": decoration.removed_cells,
 		"game_over": is_game_over
 	}
-	var file = FileAccess.open(SaveGame.SAVE_PATH + ".tmp", FileAccess.WRITE)
-	if file == null:
-		return false
 
-	file.store_string(JSON.stringify(data))
-	file.flush()
-	var write_error = file.get_error()
-	file.close()
-	if write_error != OK:
-		return false
-
-	var result = DirAccess.rename_absolute(
-		ProjectSettings.globalize_path(SaveGame.SAVE_PATH + ".tmp"),
-		ProjectSettings.globalize_path(SaveGame.SAVE_PATH)
-	)
-	return result == OK
 
 func load_data(data: Dictionary) -> void:
 	set_health(int(data.get("health", MAX_HEALTH)))
+	set_magic(int(data.get("magic", MAX_MAGIC)))
 	keys = int(data["keys"])
 	global_position = Vector2(data["position_x"], data["position_y"])
-	removed_cells = data["removed_cells"]
-	for cell in removed_cells:
-		decoration.erase_cell(Vector2i(int(cell[0]), int(cell[1])))
+	decoration.restore_removed_cells(data["removed_cells"])
 	if data["game_over"] or health == 0:
 		game_over()
 
-func process_interaction():
-	# Pressure plates: press the button you're standing on
-	var under_cell = decoration.local_to_map(decoration.to_local(global_position))
-	var under_data = decoration.get_cell_tile_data(under_cell)
-	if under_data and under_data.get_custom_data("chests") == 4:
-		press_button(under_cell)
+func process_interaction() -> void:
+	if decoration == null:
+		return
 
-	var pos = get_global_position() + look_at_dir * 16
-	var cell = decoration.local_to_map(decoration.to_local(pos))
-	var tile_data = decoration.get_cell_tile_data(cell)
-	
-	if tile_data == null: return
-	var tile_id = tile_data.get_custom_data("chests")
-	
-	if tile_id == 3:
+	var underfoot := decoration.cell_at(global_position)
+	if decoration.kind_at(underfoot) == DungeonTiles.PRESSURE_PLATE:
+		press_plate(underfoot)
+
+	var ahead := decoration.cell_at(global_position + look_at_dir * INTERACTION_DISTANCE)
+	var kind := decoration.kind_at(ahead)
+	if kind == DungeonTiles.EXIT:
 		game_over()
 		return
-		
-	
-	if Input.is_action_just_pressed("interact"):
-		if tile_id == 1:
-			keys += 1
-			pickup_success.play()
-			decoration.erase_cell(cell)
-			removed_cells.append([cell.x, cell.y])
-		elif tile_id == 4 and keys > 0:
-			keys -= 1
-			pickup_success.play()
-			decoration.erase_cell(cell)
-			removed_cells.append([cell.x, cell.y])
-		elif tile_id == 4:  # button (facing it + E also works)
-			press_button(cell)
-		else:
-			failure.play();
+	if kind == DungeonTiles.EMPTY or not Input.is_action_just_pressed("interact"):
+		return
 
-func process_movement() -> void:
+	match kind:
+		DungeonTiles.CHEST:
+			keys += 1
+			decoration.remove_cell(ahead)
+			pickup_success.play()
+		DungeonTiles.PRESSURE_PLATE:
+			press_plate(ahead)
+		_:
+			failure.play()
+
+
+func press_plate(cell: Vector2i) -> void:
+	decoration.press_plate(cell)
+	pickup_success.play()
+
+
+func update_movement() -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
 	velocity = direction * SPEED
-	process_animation(direction)
-	
-func process_animation(dir: Vector2) -> void:
-	if velocity != Vector2.ZERO:
-		look_at_dir = velocity.normalized()
-		play_animation(dir)
-	else:
-		# Wait a little bit THEN start idle animation
+	if direction == Vector2.ZERO:
 		animated_sprite_2d.play("idle")
+		return
 
-func play_animation(dir: Vector2) -> void:
-	if dir.x != 0:
-		animated_sprite_2d.flip_h = dir.x < 0
-		animated_sprite_2d.play("moving")
+	look_at_dir = direction
+	if direction.x != 0.0:
+		if direction.x < 0.0:
+			animated_sprite_2d.flip_h = true
+			equipped_item.position.x = -9
+			equipped_item.flip_h = true
+		else:
+			animated_sprite_2d.flip_h = false
+			equipped_item.position.x = 9
+			equipped_item.flip_h = false
+	animated_sprite_2d.play("moving")
 
 
 func _on_button_pressed() -> void:
 	get_parent().return_to_menu()
 
-func count_tiles(id: int) -> int:
-	var count := 0
-	for c in decoration.get_used_cells():
-		var data := decoration.get_cell_tile_data(c)
-		if data and data.get_custom_data("chests") == id:
-			count += 1
-	return count
 
-func open_button_doors() -> void:
-	var opened := 0
-	for door_cell in decoration.get_used_cells():
-		var data := decoration.get_cell_tile_data(door_cell)
-		if data and data.get_custom_data("chests") == 5:
-			decoration.erase_cell(door_cell)
-			removed_cells.append([door_cell.x, door_cell.y])
-			opened += 1
-
-func press_button(cell: Vector2i) -> void:
-	pickup_success.play()
-	decoration.erase_cell(cell)
-	removed_cells.append([cell.x, cell.y])
-	if count_tiles(4) == 0:  # all buttons pressed
-		open_button_doors()
+func _on_local_hit_range_body_entered(body: Node2D) -> void:
+	var weapon := Inventory.equipped_Item
+	if body == self or weapon == null or weapon.ranged:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(weapon.damage)

@@ -26,11 +26,10 @@ func read_data() -> Dictionary:
 		if not is_finite(float(data[field])):
 			return {}
 
-	if data["keys"] < 0 or not data.get("game_over") is bool:
+	if not _is_whole_number(data["keys"], 0) or not data.get("game_over") is bool:
 		return {}
-	if data.has("health"):
-		var hp = data["health"]
-		if not (hp is float or hp is int) or not is_finite(float(hp)) or hp < 0 or hp != floor(hp):
+	for field in ["health", "magic"]:
+		if data.has(field) and not _is_whole_number(data[field], 0):
 			return {}
 	if not data.get("removed_cells") is Array:
 		return {}
@@ -38,9 +37,38 @@ func read_data() -> Dictionary:
 		if not cell is Array or cell.size() != 2:
 			return {}
 		for coordinate in cell:
-			if not (coordinate is float or coordinate is int):
-				return {}
-			if not is_finite(float(coordinate)):
+			if not _is_whole_number(coordinate, -2147483648, 2147483647):
 				return {}
 
+	var defeated = data.get("defeated_enemies", [])
+	if not defeated is Array:
+		return {}
+	for enemy_id in defeated:
+		if not enemy_id is String or enemy_id.is_empty():
+			return {}
+
 	return data
+
+
+func write_data(data: Dictionary) -> bool:
+	var file = FileAccess.open(SAVE_PATH + ".tmp", FileAccess.WRITE)
+	if file == null:
+		return false
+
+	file.store_string(JSON.stringify(data))
+	file.flush()
+	var write_error = file.get_error()
+	file.close()
+	if write_error != OK:
+		return false
+
+	var result = DirAccess.rename_absolute(
+		ProjectSettings.globalize_path(SAVE_PATH + ".tmp"),
+		ProjectSettings.globalize_path(SAVE_PATH)
+	)
+	return result == OK
+
+
+
+func _is_whole_number(value: Variant, minimum: int, maximum: int = 2147483647) -> bool:
+	return (value is float or value is int) and is_finite(float(value)) and value == floor(value) and value >= minimum and value <= maximum

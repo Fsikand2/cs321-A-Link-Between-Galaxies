@@ -1,11 +1,9 @@
-
 extends CharacterBody2D
 
 signal died
 
 @export var speed: float = 25.0
-@export var Jump_velocity: float = -300.0
-@export var max_health: int = 3
+@export var max_health: float = 5.5
 @export var attack_cooldown: float = 2.0
 @export var attack_damage: int = 1
 
@@ -14,41 +12,44 @@ signal died
 @onready var attack_area: Area2D = $AttackArea
 @onready var collision: CollisionShape2D = $CollisionShape2D
 
+@onready var health_bar: ProgressBar = $HealthBar
+
 var health: int
 var player: Node2D = null
 var cooldown: float = 0.0
 
 var is_dead: bool = false
 var is_hurt: bool = false
-var is_attacking: bool = false
+var is_attacking := false
+var attack_landed := false
 
 
 func _ready() -> void:
 	health = max_health
-	$HealthBar.max_value = max_health
-	$HealthBar.value = health
+	health_bar.max_value = max_health
+	health_bar.value = health
 	sprite.play("Idle")
 
 	detection_area.body_entered.connect(_on_player_detected)
 	detection_area.body_exited.connect(_on_player_left)
 	attack_area.body_entered.connect(_on_attack_hit)
 	sprite.animation_finished.connect(_on_animation_finished)
-	
+
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-		
+
 	if cooldown > 0:
 		cooldown -= delta
-		
+
 	if is_hurt:
 		velocity = Vector2.ZERO
 
-	elif player != null:
+	elif is_instance_valid(player):
 		var direction = global_position.direction_to(player.global_position)
 		velocity = direction * speed
-		if cooldown <= 0:
+		if cooldown <= 0 and not is_attacking:
 			attack()
 	else:
 		velocity = Vector2.ZERO
@@ -58,18 +59,19 @@ func _physics_process(delta: float) -> void:
 func attack() -> void:
 	cooldown = attack_cooldown
 	is_attacking = true
+	attack_landed = false
 	sprite.play("Jump")
 	# body_entered only fires on entry. A player already in range can also be hit.
 	for body in attack_area.get_overlapping_bodies():
 		_on_attack_hit(body)
 
 
-func take_damage(amount: int = 1) -> void:
-	if is_dead or is_hurt:
+func take_damage(amount: float = 1) -> void:
+	if is_dead or is_hurt or amount <= 0:
 		return
 
-	health = maxi(0, health - amount)
-	$HealthBar.value = health
+	health = maxf(0.0, health - amount)
+	health_bar.value = health
 
 	if health <= 0:
 		die()
@@ -80,7 +82,7 @@ func take_damage(amount: int = 1) -> void:
 func hurt() -> void:
 	is_hurt = true
 	is_attacking = false
-	velocity.x = 0
+	velocity = Vector2.ZERO
 	sprite.play("Hurt")
 
 
@@ -120,17 +122,15 @@ func _on_player_detected(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player = body
 
-
 func _on_player_left(body: Node2D) -> void:
 	if body == player:
 		player = null
 
-
 func _on_attack_hit(body: Node2D) -> void:
-	if is_dead or not is_attacking:
+	if is_dead or not is_attacking or attack_landed:
 		return
 
 	if body.is_in_group("player"):
 		if body.has_method("take_damage"):
-			is_attacking = false # At most one hit per jump.
+			attack_landed = true
 			body.take_damage(attack_damage)

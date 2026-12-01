@@ -3,11 +3,12 @@
 [ext_resource type="TileSet" uid="uid://w1qiv7fycj5a" path="res://assets/tile_sets/new_tile_set.tres" id="1_olt8n"]
 [ext_resource type="PackedScene" uid="uid://dfvryf18uxnoh" path="res://scenes/player.tscn" id="2_ktig4"]
 [ext_resource type="Script" uid="uid://qrwydfjtpxiy" path="res://scripts/demo_world.gd" id="3_demo"]
+[ext_resource type="Script" uid="uid://cb64se0mc0qo6" path="res://scripts/dungeon_tiles.gd" id="3_m15qw"]
 [ext_resource type="PackedScene" uid="uid://bbmnvco114ksd" path="res://scenes/slime_green.tscn" id="4_4ccfe"]
 [ext_resource type="PackedScene" uid="uid://bjngpoyhfqbw1" path="res://scenes/projectile.tscn" id="4_y52uh"]
 [ext_resource type="AudioStream" uid="uid://ct33yghb8ek04" path="res://assets/sound/music.mp3" id="6_0q2lx"]
 
-[node name="HomeScreen" type="Node2D" unique_id=264422682]
+[node name="World" type="Node2D" unique_id=264422682]
 script = ExtResource("3_demo")
 
 [node name="SaveError" type="AcceptDialog" parent="." unique_id=1322935356]
@@ -25,20 +26,65 @@ tile_set = ExtResource("1_olt8n")
 [node name="Decoration" type="TileMapLayer" parent="." unique_id=1248860389]
 tile_map_data = PackedByteArray("AAAaABAAAAAMAAIAAAAcABAAAAAMAAIAAAAcAA8AAAAMAAEAAAAaAA8AAAAMAAEAAAAaABkAAAABAAEAAAAcABkAAAABAAEAAAAbABkAAAAEAAIAAAAbAA8AAAAKAAAAAAApACEAAAAEAAIAAAAbACMAAAANAAAAAAAaACkAAAABAAEAAAAcACkAAAABAAEAAAAaACMAAAABAAEAAAAcACMAAAABAAEAAAAuACEAAAAMAAQAAAAqABcAAAAKAAMAAAAnACUAAAAMAAQAAAApACIAAAABAAEAAAApACAAAAABAAEAAAA=")
 tile_set = ExtResource("1_olt8n")
+script = ExtResource("3_m15qw")
 
-[node name="Player" parent="." unique_id=512604986 groups=["player"] instance=ExtResource("2_ktig4")]
+[node name="Player" parent="." unique_id=512604986 node_paths=PackedStringArray("decoration") groups=["player"] instance=ExtResource("2_ktig4")]
 position = Vector2(440, 712)
 projectile_scene = ExtResource("4_y52uh")
+decoration = NodePath("../Decoration")
 
-[node name="Slime_room1" parent="." unique_id=527563956 instance=ExtResource("4_4ccfe")]
+[node name="Slime_room1" parent="." unique_id=527563956 groups=["encounter_enemies"] instance=ExtResource("4_4ccfe")]
 position = Vector2(240, 560)
 
-[node name="Slime_room2" parent="." unique_id=1859045247 instance=ExtResource("4_4ccfe")]
+[node name="Slime_room2" parent="." unique_id=1859045247 groups=["encounter_enemies"] instance=ExtResource("4_4ccfe")]
 position = Vector2(264, 608)
 
-[node name="Slime_room3" parent="." unique_id=1429956630 instance=ExtResource("4_4ccfe")]
+[node name="Slime_room3" parent="." unique_id=1429956630 groups=["encounter_enemies"] instance=ExtResource("4_4ccfe")]
 position = Vector2(288, 560)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=752413793]
 stream = ExtResource("6_0q2lx")
 autoplay = true
+
+[node name="GlobalHUD" type="CanvasLayer" parent="." unique_id=698293039]
+
+[node name="Root" type="Control" parent="GlobalHUD" unique_id=834300757]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Status" type="PanelContainer" parent="GlobalHUD/Root" unique_id=1968604611]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Row" type="HBoxContainer" parent="GlobalHUD/Root/Status" unique_id=1377363439]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="StatusLabel" type="Label" parent="GlobalHUD/Root/Status/Row" unique_id=981166643]
+layout_mode = 2
+
+[node name="MenuButton" type="Button" parent="GlobalHUD/Root/Status/Row" unique_id=1661609041]
+layout_mode = 2
+text = "Save & Menu - Esc"
+
+[node name="Controls" type="PanelContainer" parent="GlobalHUD/Root" unique_id=1519777922]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 277.0
+grow_vertical = 0
+
+[node name="ControlsPanel" type="Label" parent="GlobalHUD/Root/Controls" unique_id=1768882847]
+layout_mode = 2
+text = "Arrows - Move     X - Interact     Z - Shoot"
+
+[connection signal="pressed" from="GlobalHUD/Root/Status/Row/MenuButton" to="." method="return_to_menu"]

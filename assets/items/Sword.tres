@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dhr2xwf308kwr"]
+
+[ext_resource type="Texture2D" uid="uid://dix6fm5i1d824" path="res://assets/images/items/weapons.png" id="1_6w8ta"]
+[ext_resource type="Script" uid="uid://ctmsct7cr8swj" path="res://Items.gd" id="1_xnmt3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rycbf"]
+atlas = ExtResource("1_6w8ta")
+region = Rect2(16, 80, 16, 16)
+
+[resource]
+script = ExtResource("1_xnmt3")
+item_name = "Basic Sword"
+description = "A basic weapon"
+damage = 0.5
+icon = SubResource("AtlasTexture_rycbf")
+metadata/_custom_type_script = "uid://ctmsct7cr8swj"

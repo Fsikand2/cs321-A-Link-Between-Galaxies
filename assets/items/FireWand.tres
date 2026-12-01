@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bv0oxa1ax3tgp"]
+
+[ext_resource type="Script" uid="uid://ctmsct7cr8swj" path="res://Items.gd" id="1_5tooo"]
+[ext_resource type="Texture2D" uid="uid://dix6fm5i1d824" path="res://assets/images/items/weapons.png" id="1_x4c4x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydrag"]
+atlas = ExtResource("1_x4c4x")
+region = Rect2(112, 80, 16, 16)
+
+[resource]
+script = ExtResource("1_5tooo")
+item_name = "Fire Wand"
+description = "A basic ranged attack. Uses 20 Magik"
+damage = 2.0
+ranged = 1
+icon = SubResource("AtlasTexture_ydrag")
+metadata/_custom_type_script = "uid://ctmsct7cr8swj"
