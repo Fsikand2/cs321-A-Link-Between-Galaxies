@@ -107,7 +107,9 @@ func _ready() -> void:
 	_create_message_label()
 	hitbox_shape.disabled = true
 	Inventory.load_data({})
-	equip_item(null)
+	# Start a new game holding the sword so Z works straight away.
+	# Loading a save replaces this with whatever was equipped (see load_data).
+	equip_item(Inventory.STARTING_ITEMS[0])
 	set_health(MAX_HEALTH)
 	set_magic(MAX_MAGIC)
 	
@@ -295,6 +297,8 @@ func _hint_text() -> String:
 
 	for crate in get_tree().get_nodes_in_group("pushable"):
 		if crate is RigidBody2D and global_position.distance_to(crate.global_position) <= HINT_DISTANCE:
+			if not _has_crate_glove_equipped():
+				return "Crate: too heavy to move by hand. Equip the Power Glove"
 			return "Crate: walk into it to push, hold X to grab and pull"
 
 	for plate in get_tree().get_nodes_in_group("pressure_plates"):

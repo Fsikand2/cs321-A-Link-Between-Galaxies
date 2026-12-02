@@ -60,6 +60,7 @@ item_drop_scene = ExtResource("8_qift3")
 drop_item = ExtResource("9_g5ixj")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=752413793]
+process_mode = 3
 stream = ExtResource("6_0q2lx")
 autoplay = true
 
