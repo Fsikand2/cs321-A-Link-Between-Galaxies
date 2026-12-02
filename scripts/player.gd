@@ -16,6 +16,7 @@ var keys := 0:
 		keys_changed.emit(keys)
 var look_at_dir := Vector2.DOWN
 var is_game_over = false
+var is_level_complete := false
 
 @export var projectile_scene: PackedScene
 @export var shoot_cooldown: float = 2.0
@@ -29,12 +30,21 @@ var is_game_over = false
 var grabbed_crate: RigidBody2D
 var shoot_timer: float = 0.0
 
+const MESSAGE_DURATION := 2.0
+var _message_label: Label
+var _message_tween: Tween
+
+# How close the player must be to a crate or pressure plate to see its hint.
+const HINT_DISTANCE := 22.0
+var _hint_label: Label
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @export var decoration: DungeonTiles
 @onready var pickup_success: AudioStreamPlayer2D = $Pickup_Success
 @onready var failure: AudioStreamPlayer2D = $failure
 
 @onready var death_screen: Control = $PlayerHUD/DeathScreen
+@onready var title_label: Label = $PlayerHUD/DeathScreen/CenterContainer/VBoxContainer/TitleLabel
 @onready var score_label: Label = $PlayerHUD/DeathScreen/CenterContainer/VBoxContainer/ScoreLabel
 @onready var menu_button: Button = $PlayerHUD/DeathScreen/CenterContainer/VBoxContainer/MenuButton
 @onready var equipped_item: Sprite2D = $EquippedItem
@@ -83,6 +93,7 @@ func _pull_grabbed_crate(intended_velocity: Vector2) -> void:
 
 func _ready() -> void:
 	$PlayerHUD/PlayerInfo/HealthBar.max_value = MAX_HEALTH
+	_create_message_label()
 	hitbox_shape.disabled = true
 	Inventory.add_item(
 		preload("res://assets/items/Sword.tres")
@@ -136,6 +147,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_push_crates(intended_velocity)
 	_pull_grabbed_crate(intended_velocity)
+	_update_hint()
 
 
 func update_shooting(delta: float) -> void:
@@ -181,13 +193,127 @@ func take_damage(amount: int) -> void:
 		game_over()
 
 
+# A single on-screen message near the bottom of the screen. Reusing one label
+# means a new message replaces the old one instead of stacking on top of it.
+func _create_message_label() -> void:
+	_message_label = Label.new()
+	_message_label.name = "MessageLabel"
+	_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_message_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_message_label.add_theme_font_size_override("font_size", 24)
+	_message_label.add_theme_constant_override("outline_size", 6)
+	_message_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_message_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_message_label.offset_top = -110
+	_message_label.offset_bottom = -70
+	_message_label.hide()
+	$PlayerHUD.add_child(_message_label)
+	# Keep it underneath the end screen overlay.
+	$PlayerHUD.move_child(_message_label, death_screen.get_index())
+
+	# Smaller line just below the message, explaining what's in front of the player.
+	_hint_label = Label.new()
+	_hint_label.name = "HintLabel"
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint_label.add_theme_font_size_override("font_size", 18)
+	_hint_label.add_theme_constant_override("outline_size", 5)
+	_hint_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_hint_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
+	_hint_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_hint_label.offset_top = -68
+	_hint_label.offset_bottom = -44
+	_hint_label.hide()
+	$PlayerHUD.add_child(_hint_label)
+	$PlayerHUD.move_child(_hint_label, death_screen.get_index())
+
+
+# Explains whatever the player is facing or standing next to.
+func _update_hint() -> void:
+	var text := _hint_text()
+	if text.is_empty():
+		_hint_label.hide()
+	else:
+		_hint_label.text = text
+		_hint_label.show()
+
+
+func _hint_text() -> String:
+	if is_instance_valid(grabbed_crate):
+		return "Holding crate: walk away from it to pull, let go of X to drop it"
+
+	# Tiles directly in front of the player.
+	if decoration != null:
+		var ahead := decoration.cell_at(global_position + look_at_dir * INTERACTION_DISTANCE)
+		match decoration.kind_at(ahead):
+			DungeonTiles.CHEST, DungeonTiles.SPECIAL_CHEST:
+				return "Chest: press X to open"
+			DungeonTiles.DOOR:
+				if keys >= 1:
+					return "Locked door: press X to use a key"
+				return "Locked door: find a key to open it"
+			DungeonTiles.PLATE_DOOR:
+				return "Sealed door: opens when both pressure plates are pressed"
+
+	for crate in get_tree().get_nodes_in_group("pushable"):
+		if crate is RigidBody2D and global_position.distance_to(crate.global_position) <= HINT_DISTANCE:
+			return "Crate: walk into it to push, hold X to grab and pull"
+
+	for plate in get_tree().get_nodes_in_group("pressure_plates"):
+		if global_position.distance_to(plate.global_position) <= HINT_DISTANCE:
+			if plate.is_pressed():
+				return "Pressure plate: pressed"
+			return "Pressure plate: push a crate onto it or stand on it"
+
+	return ""
+
+
+func show_message(text: String, duration := MESSAGE_DURATION) -> void:
+	if _message_tween:
+		_message_tween.kill()
+	_message_label.text = text
+	_message_label.modulate.a = 1.0
+	_message_label.show()
+	_message_tween = create_tween()
+	_message_tween.tween_interval(duration)
+	_message_tween.tween_property(_message_label, "modulate:a", 0.0, 0.4)
+	_message_tween.tween_callback(_message_label.hide)
+
+
+func _clear_message() -> void:
+	if _message_tween:
+		_message_tween.kill()
+	_message_label.hide()
+	_hint_label.hide()
+
+
 func game_over() -> void:
 	if is_game_over:
 		return
+	_clear_message()
 	set_health(0)
 	is_game_over = true
 	velocity = Vector2.ZERO
+	title_label.text = "Game Over!"
 	score_label.text = "Score: " + str(keys * 100)
+	death_screen.show()
+	menu_button.grab_focus()
+
+
+# Shown when the player reaches the dungeon entrance. Reuses the end screen
+# overlay, but as a win instead of a loss.
+func level_complete(play_sound := true) -> void:
+	if is_game_over:
+		return
+	_clear_message()
+	is_level_complete = true
+	is_game_over = true
+	velocity = Vector2.ZERO
+	animated_sprite_2d.play("idle")
+	title_label.text = "Level Complete!"
+	score_label.text = "Score: " + str(keys * 100)
+	if play_sound:
+		pickup_success.play()
 	death_screen.show()
 	menu_button.grab_focus()
 
@@ -200,7 +326,8 @@ func save_snapshot() -> Dictionary:
 		"position_x": global_position.x,
 		"position_y": global_position.y,
 		"removed_cells": decoration.removed_cells,
-		"game_over": is_game_over
+		"game_over": is_game_over,
+		"level_complete": is_level_complete
 	}
 
 
@@ -210,7 +337,9 @@ func load_data(data: Dictionary) -> void:
 	keys = int(data["keys"])
 	global_position = Vector2(data["position_x"], data["position_y"])
 	decoration.restore_removed_cells(data["removed_cells"])
-	if data["game_over"] or health == 0:
+	if data.get("level_complete", false):
+		level_complete(false)
+	elif data["game_over"] or health == 0:
 		game_over()
 
 func process_interaction() -> void:
@@ -221,7 +350,7 @@ func process_interaction() -> void:
 	var kind := decoration.kind_at(ahead)
 
 	if kind == DungeonTiles.EXIT:
-		game_over()
+		level_complete()
 		return
 
 	if not Input.is_action_just_pressed("interact"):
@@ -232,13 +361,16 @@ func process_interaction() -> void:
 			keys += 1
 			decoration.remove_cell(ahead)
 			pickup_success.play()
+			show_message("Key collected!")
 		DungeonTiles.DOOR:
 			if(keys >= 1 && decoration.kind_at(ahead) == DungeonTiles.DOOR):
 				keys -= 1
 				decoration.remove_cell(ahead)
 				pickup_success.play()
+				show_message("Door unlocked!")
 			else:
 				failure.play()
+				show_message("A key is required.")
 		DungeonTiles.SPECIAL_CHEST:
 			var firewand = preload("res://assets/items/FireWand.tres")
 			Inventory.add_item(firewand)
