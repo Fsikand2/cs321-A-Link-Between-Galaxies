@@ -1,5 +1,9 @@
 extends Node
 
+const STARTING_ITEMS = [
+	preload("res://assets/items/Sword.tres")
+]
+
 var items: Array[Item] = []
 var equipped_Item: Item = null
 var stack_counts: Dictionary = {}
@@ -37,3 +41,38 @@ func consume_one(item: Item) -> bool:
 			equipped_Item = null
 
 	return true
+
+
+func save_data() -> Dictionary:
+	var item_paths: Array[String] = []
+	var counts := {}
+	for item in items:
+		item_paths.append(item.resource_path)
+		if item.is_consumable():
+			counts[item.resource_path] = quantity(item)
+	return {
+		"items": item_paths,
+		"counts": counts,
+		"equipped": equipped_Item.resource_path if equipped_Item else ""
+	}
+
+
+func load_data(data: Dictionary) -> void:
+	items.clear()
+	stack_counts.clear()
+	equipped_Item = null
+	if not data.has("items"):
+		items.assign(STARTING_ITEMS)
+		return
+
+	for path in data["items"]:
+		if not ResourceLoader.exists(path):
+			continue
+		var item := load(path) as Item
+		if item == null:
+			continue
+		add_item(item)
+		if item.is_consumable():
+			stack_counts[item] = int(data.get("counts", {}).get(path, 1))
+		if path == data.get("equipped", ""):
+			equipped_Item = item

@@ -28,7 +28,7 @@ func read_data() -> Dictionary:
 
 	if not _is_whole_number(data["keys"], 0) or not data.get("game_over") is bool:
 		return {}
-	if data.has("level_complete") and not data["level_complete"] is bool:
+	if not data.get("level_complete", false) is bool:
 		return {}
 	for field in ["health", "magic"]:
 		if data.has(field) and not _is_whole_number(data[field], 0):
@@ -48,6 +48,58 @@ func read_data() -> Dictionary:
 	for enemy_id in defeated:
 		if not enemy_id is String or enemy_id.is_empty():
 			return {}
+
+	var inventory = data.get("inventory", {})
+	if not inventory is Dictionary:
+		return {}
+	var items = inventory.get("items", [])
+	if not items is Array or not inventory.get("equipped", "") is String:
+		return {}
+	for path in items:
+		if not path is String or not path.begins_with("res://"):
+			return {}
+
+	var counts = inventory.get("counts", {})
+	if not counts is Dictionary:
+		return {}
+	for count in counts.values():
+		if not _is_whole_number(count, 1):
+			return {}
+
+	var item_drops = data.get("item_drops", [])
+	if not item_drops is Array:
+		return {}
+	for drop in item_drops:
+		if not drop is Dictionary:
+			return {}
+		var item_path = drop.get("item")
+		if not item_path is String or not item_path.begins_with("res://"):
+			return {}
+		if not _is_finite_number(drop.get("x")) or not _is_finite_number(drop.get("y")):
+			return {}
+
+	if not data.get("plate_door_unlocked", false) is bool:
+		return {}
+	if data.has("crate_position"):
+		var crate_position = data["crate_position"]
+		if not crate_position is Dictionary:
+			return {}
+		for axis in ["x", "y"]:
+			if not _is_finite_number(crate_position.get(axis)):
+				return {}
+
+	var enemies = data.get("enemies", {})
+	if not enemies is Dictionary:
+		return {}
+	for enemy in enemies.values():
+		if not enemy is Dictionary:
+			return {}
+		var health = enemy.get("health")
+		if not _is_finite_number(health) or health <= 0:
+			return {}
+		for field in ["position_x", "position_y"]:
+			if not _is_finite_number(enemy.get(field)):
+				return {}
 
 	return data
 
@@ -70,6 +122,10 @@ func write_data(data: Dictionary) -> bool:
 	)
 	return result == OK
 
+
+
+func _is_finite_number(value: Variant) -> bool:
+	return (value is float or value is int) and is_finite(float(value))
 
 
 func _is_whole_number(value: Variant, minimum: int, maximum: int = 2147483647) -> bool:

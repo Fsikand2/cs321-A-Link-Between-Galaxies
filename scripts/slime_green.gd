@@ -9,6 +9,7 @@ signal died
 @export var animation: SpriteFrames
 @export var item_drop_scene: PackedScene
 @export var drop_item: Item
+@export var restores_magic_on_death := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detection_area: Area2D = $DetectArea
@@ -37,6 +38,16 @@ func _ready() -> void:
 	detection_area.body_exited.connect(_on_player_left)
 	attack_area.body_entered.connect(_on_attack_hit)
 	sprite.animation_finished.connect(_on_animation_finished)
+
+
+func save_data() -> Dictionary:
+	return {"health": health, "position_x": position.x, "position_y": position.y}
+
+
+func load_data(data: Dictionary) -> void:
+	health = minf(float(data["health"]), max_health)
+	health_bar.value = health
+	position = Vector2(data["position_x"], data["position_y"])
 
 
 func _physics_process(delta: float) -> void:
@@ -69,9 +80,9 @@ func attack() -> void:
 		_on_attack_hit(body)
 
 
-func take_damage(amount: float = 1) -> void:
+func take_damage(amount: float = 1) -> bool:
 	if is_dead or is_hurt or amount <= 0:
-		return
+		return false
 
 	health = maxf(0.0, health - amount)
 	health_bar.value = health
@@ -80,6 +91,7 @@ func take_damage(amount: float = 1) -> void:
 		die()
 	else:
 		hurt()
+	return true
 
 
 func hurt() -> void:
@@ -113,7 +125,7 @@ func _spawn_item_drop() -> void:
 		return
 
 	var world := get_parent() as Node2D
-	var pickup := item_drop_scene.instantiate() as ItemDrop
+	var pickup := item_drop_scene.instantiate() as Area2D
 	pickup.item = drop_item
 	pickup.position = world.to_local(global_position)
 	world.add_child(pickup)

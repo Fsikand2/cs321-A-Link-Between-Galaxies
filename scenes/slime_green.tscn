@@ -18,7 +18,7 @@ bg_color = Color(0.14, 0.06, 0.12, 1)
 [sub_resource type="StyleBoxFlat" id="EnemyFill"]
 bg_color = Color(1, 0.39, 0.32, 1)
 
-[node name="SlimeGreen" type="CharacterBody2D" unique_id=1929336461]
+[node name="SlimeGreen" type="CharacterBody2D" unique_id=1929336461 groups=["save_enemies"]]
 script = ExtResource("1_aqssr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1296808100]

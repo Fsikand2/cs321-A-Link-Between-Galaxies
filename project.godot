@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SaveGame="*res://scripts/save_game.gd"
-Inventory="*uid://cv0rv1bjndy8g"
+Inventory="*res://scripts/inventory.gd"
 
 [display]
 

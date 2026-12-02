@@ -68,7 +68,6 @@ func update_inventory():
 func equip_item():
 	if selected_item == null:
 		return
-	Inventory.equipped_Item = selected_item
 	var player = $".."
 	player.equip_item(selected_item)
 	close_inventory()

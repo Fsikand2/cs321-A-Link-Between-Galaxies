@@ -5,6 +5,7 @@ const MAX_HEALTH := 3
 const MAX_MAGIC := 100
 const SHOT_COST := 20
 const INTERACTION_DISTANCE := 16.0
+const SLIME_SCRIPT := preload("res://scripts/slime_green.gd")
 
 signal keys_changed(count: int)
 
@@ -53,6 +54,7 @@ var _hint_label: Label
 
 
 func equip_item(item: Item) -> void:
+	Inventory.equipped_Item = item
 	var icon: Texture2D = item.icon if item != null else null
 	equipped_item.texture = icon
 	texture_rect.texture = icon
@@ -105,9 +107,8 @@ func _ready() -> void:
 	$PlayerHUD/PlayerInfo/HealthBar.max_value = MAX_HEALTH
 	_create_message_label()
 	hitbox_shape.disabled = true
-	Inventory.add_item(
-		preload("res://assets/items/Sword.tres")
-	)
+	Inventory.load_data({})
+	equip_item(null)
 	set_health(MAX_HEALTH)
 	set_magic(MAX_MAGIC)
 	
@@ -208,6 +209,7 @@ func shoot() -> void:
 	if Inventory.equipped_Item:
 		projectile.damage = Inventory.equipped_Item.damage
 	projectile.direction = look_at_dir
+	projectile.shooter = self
 	projectile.position = world.to_local(global_position + look_at_dir * INTERACTION_DISTANCE)
 	world.add_child(projectile)
 	set_magic(magic - SHOT_COST)
@@ -360,6 +362,7 @@ func save_snapshot() -> Dictionary:
 	return {
 		"health": health,
 		"magic": magic,
+		"inventory": Inventory.save_data(),
 		"keys": keys,
 		"position_x": global_position.x,
 		"position_y": global_position.y,
@@ -372,6 +375,8 @@ func save_snapshot() -> Dictionary:
 func load_data(data: Dictionary) -> void:
 	set_health(int(data.get("health", MAX_HEALTH)))
 	set_magic(int(data.get("magic", MAX_MAGIC)))
+	Inventory.load_data(data.get("inventory", {}))
+	equip_item(Inventory.equipped_Item)
 	keys = int(data["keys"])
 	global_position = Vector2(data["position_x"], data["position_y"])
 	decoration.restore_removed_cells(data["removed_cells"])
@@ -412,9 +417,8 @@ func process_interaction() -> void:
 		DungeonTiles.SPECIAL_CHEST:
 			var firewand = preload("res://assets/items/FireWand.tres")
 			Inventory.add_item(firewand)
-			Inventory.equipped_Item = firewand
 			equip_item(firewand)
-			decoration.remove_cell(Vector2i(16, 33))
+			decoration.remove_cell(ahead)
 		DungeonTiles.EMPTY:
 			return
 		_:
@@ -446,10 +450,21 @@ func _on_button_pressed() -> void:
 
 
 func _on_local_hit_range_body_entered(body: Node2D) -> void:
-	var weapon := Inventory.equipped_Item
+	var weapon: Item = Inventory.equipped_Item
 	if body == self or weapon == null:
 		return
 	if weapon.ranged or weapon.is_consumable() or weapon.can_move_crates:
 		return
-	if body.has_method("take_damage"):
-		body.take_damage(weapon.damage)
+	hit_enemy(body, weapon.damage)
+
+
+func hit_enemy(body: Node2D, damage: float) -> void:
+	if body is SLIME_SCRIPT:
+		if not body.take_damage(damage) or not body.is_dead or is_game_over:
+			return
+		if body.restores_magic_on_death:
+			set_magic(MAX_MAGIC)
+		else:
+			set_health(health + 1)
+	elif body.has_method("take_damage"):
+		body.take_damage(damage)

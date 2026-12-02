@@ -5,6 +5,7 @@ extends Area2D
 @export var lifetime: float = 5.0
 
 var direction := Vector2.RIGHT
+var shooter: Node2D
 var _spent := false
 
 
@@ -25,6 +26,8 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	_spent = true
-	if body.has_method("take_damage"):
+	if is_instance_valid(shooter):
+		shooter.hit_enemy(body, damage)
+	elif body.has_method("take_damage"):
 		body.take_damage(damage)
 	queue_free()

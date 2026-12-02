@@ -54,4 +54,6 @@ func remove_cell(cell: Vector2i) -> void:
 func restore_removed_cells(cells: Array) -> void:
 	removed_cells.clear()
 	for cell in cells:
-		remove_cell(Vector2i(int(cell[0]), int(cell[1])))
+		var position := Vector2i(int(cell[0]), int(cell[1]))
+		if kind_at(position) != PLATE_DOOR:
+			remove_cell(position)
