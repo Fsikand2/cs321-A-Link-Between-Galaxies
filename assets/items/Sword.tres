@@ -11,6 +11,6 @@ region = Rect2(16, 80, 16, 16)
 script = ExtResource("1_xnmt3")
 item_name = "Basic Sword"
 description = "A basic weapon"
-damage = 1.5
+damage = 1.0
 icon = SubResource("AtlasTexture_rycbf")
 metadata/_custom_type_script = "uid://ctmsct7cr8swj"

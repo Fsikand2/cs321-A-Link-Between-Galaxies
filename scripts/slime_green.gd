@@ -9,7 +9,6 @@ signal died
 @export var animation: SpriteFrames
 @export var item_drop_scene: PackedScene
 @export var drop_item: Item
-@export var restores_magic_on_death := false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detection_area: Area2D = $DetectArea
@@ -80,9 +79,9 @@ func attack() -> void:
 		_on_attack_hit(body)
 
 
-func take_damage(amount: float = 1) -> bool:
+func take_damage(amount: float = 1) -> void:
 	if is_dead or is_hurt or amount <= 0:
-		return false
+		return
 
 	health = maxf(0.0, health - amount)
 	health_bar.value = health
@@ -91,7 +90,6 @@ func take_damage(amount: float = 1) -> bool:
 		die()
 	else:
 		hurt()
-	return true
 
 
 func hurt() -> void:

@@ -5,7 +5,6 @@ const MAX_HEALTH := 3
 const MAX_MAGIC := 100
 const SHOT_COST := 20
 const INTERACTION_DISTANCE := 16.0
-const SLIME_SCRIPT := preload("res://scripts/slime_green.gd")
 
 signal keys_changed(count: int)
 
@@ -209,7 +208,6 @@ func shoot() -> void:
 	if Inventory.equipped_Item:
 		projectile.damage = Inventory.equipped_Item.damage
 	projectile.direction = look_at_dir
-	projectile.shooter = self
 	projectile.position = world.to_local(global_position + look_at_dir * INTERACTION_DISTANCE)
 	world.add_child(projectile)
 	set_magic(magic - SHOT_COST)
@@ -455,16 +453,5 @@ func _on_local_hit_range_body_entered(body: Node2D) -> void:
 		return
 	if weapon.ranged or weapon.is_consumable() or weapon.can_move_crates:
 		return
-	hit_enemy(body, weapon.damage)
-
-
-func hit_enemy(body: Node2D, damage: float) -> void:
-	if body is SLIME_SCRIPT:
-		if not body.take_damage(damage) or not body.is_dead or is_game_over:
-			return
-		if body.restores_magic_on_death:
-			set_magic(MAX_MAGIC)
-		else:
-			set_health(health + 1)
-	elif body.has_method("take_damage"):
-		body.take_damage(damage)
+	if body.has_method("take_damage"):
+		body.take_damage(weapon.damage)

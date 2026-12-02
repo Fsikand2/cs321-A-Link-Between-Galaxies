@@ -121,7 +121,6 @@ attack_cooldown = 1.8
 animation = ExtResource("7_kxkht")
 item_drop_scene = ExtResource("8_qift3")
 drop_item = ExtResource("9_vbaau")
-restores_magic_on_death = true
 
 [node name="SlimeBlue2" parent="." unique_id=587527159 instance=ExtResource("4_4ccfe")]
 position = Vector2(483, 445)
@@ -131,7 +130,6 @@ attack_cooldown = 1.8
 animation = ExtResource("7_kxkht")
 item_drop_scene = ExtResource("8_qift3")
 drop_item = ExtResource("15_cov18")
-restores_magic_on_death = true
 
 [connection signal="pressed" from="GlobalHUD/Root/Status/Row/MenuButton" to="." method="return_to_menu"]
 [connection signal="pressed_changed" from="PressurePlate" to="." method="_on_pressure_plate_pressed_changed"]
