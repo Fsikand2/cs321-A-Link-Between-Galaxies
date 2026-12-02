@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b4selg0xrv4qc"]
+
+[ext_resource type="Script" uid="uid://d0h84uga3pd8b" path="res://scripts/item_drop.gd" id="1_e8wxw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gvv6n"]
+
+[node name="ItemDrop" type="Area2D" unique_id=363837486]
+collision_layer = 0
+script = ExtResource("1_e8wxw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1378039673]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1054592306]
+shape = SubResource("CircleShape2D_gvv6n")

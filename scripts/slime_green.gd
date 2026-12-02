@@ -7,6 +7,8 @@ signal died
 @export var attack_cooldown: float = 2.0
 @export var attack_damage: float = 1.0
 @export var animation: SpriteFrames
+@export var item_drop_scene: PackedScene
+@export var drop_item: Item
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detection_area: Area2D = $DetectArea
@@ -101,11 +103,20 @@ func die() -> void:
 
 
 func on_death() -> void:
-	# Custom death event
+	_spawn_item_drop()
 	died.emit()
-
-	# Remove slime
 	queue_free()
+
+
+func _spawn_item_drop() -> void:
+	if item_drop_scene == null or drop_item == null:
+		return
+
+	var world := get_parent() as Node2D
+	var pickup := item_drop_scene.instantiate() as ItemDrop
+	pickup.item = drop_item
+	pickup.position = world.to_local(global_position)
+	world.add_child(pickup)
 
 
 func _on_animation_finished() -> void:

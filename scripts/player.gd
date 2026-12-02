@@ -42,12 +42,21 @@ var shoot_timer: float = 0.0
 @onready var hitbox_shape: CollisionShape2D = $LocalHitRange/CollisionShape2D
 
 
-func equip_item(item: Item):
-	equipped_item.texture = item.icon
-	texture_rect.texture = item.icon
+func equip_item(item: Item) -> void:
+	var icon: Texture2D = item.icon if item != null else null
+	equipped_item.texture = icon
+	texture_rect.texture = icon
+
+	if item == null or not item.can_move_crates:
+		grabbed_crate = null
+
+
+func _has_crate_glove_equipped() -> bool:
+	var item := Inventory.equipped_Item
+	return item != null and item.can_move_crates
 	
 func _update_crate_grab() -> bool:
-	if not Input.is_action_pressed("interact"):
+	if not _has_crate_glove_equipped() or not Input.is_action_pressed("interact"):
 		grabbed_crate = null
 		return false
 
@@ -63,7 +72,8 @@ func _update_crate_grab() -> bool:
 
 
 func _pull_grabbed_crate(intended_velocity: Vector2) -> void:
-	if not is_instance_valid(grabbed_crate):
+	if not _has_crate_glove_equipped() or not is_instance_valid(grabbed_crate):
+		grabbed_crate = null
 		return
 
 	var toward_player := global_position - grabbed_crate.global_position
@@ -91,9 +101,8 @@ func _ready() -> void:
 	set_magic(MAX_MAGIC)
 	
 func process_attack():
-	if Inventory.equipped_Item == null:
-		return
-	if Inventory.equipped_Item.ranged:
+	var item := Inventory.equipped_Item
+	if item == null or item.ranged or item.is_consumable() or item.can_move_crates:
 		return
 	if Input.is_action_just_pressed("shoot"):
 		hitbox_shape.position = look_at_dir * 16
@@ -102,6 +111,8 @@ func process_attack():
 		hitbox_shape.disabled = true
 		
 func _push_crates(intended_velocity: Vector2) -> void:
+	if not _has_crate_glove_equipped():
+		return
 	var pushed: Dictionary = {}
 
 	for index in range(get_slide_collision_count()):
@@ -119,6 +130,24 @@ func _push_crates(intended_velocity: Vector2) -> void:
 				crate.call("mark_pushed")
 			pushed[crate] = true
 
+func _use_magic_bottle(item: Item) -> void:
+	if magic >= MAX_MAGIC:
+		return
+
+	if Inventory.consume_one(item):
+		set_magic(magic + item.magic_restore)
+		if Inventory.equipped_Item == null:
+			equip_item(null)
+			
+func _use_health_bottle(item: Item) -> void:
+	if health >= MAX_HEALTH:
+		return
+
+	if Inventory.consume_one(item):
+		set_health(health + item.health_restore)
+		if Inventory.equipped_Item == null:
+			equip_item(null)
+
 func _physics_process(delta: float) -> void:
 	if is_game_over:
 		return
@@ -130,8 +159,17 @@ func _physics_process(delta: float) -> void:
 	if is_game_over:
 		return
 	
-	process_attack()
-	update_shooting(delta)
+	var item := Inventory.equipped_Item
+	if item != null and item.magic_restore > 0:
+		if Input.is_action_just_pressed("shoot"):
+			_use_magic_bottle(item)
+	elif item != null and item.health_restore > 0:
+		if Input.is_action_just_pressed("shoot"):
+			_use_health_bottle(item)
+	else:
+		process_attack()
+		update_shooting(delta)
+	
 	var intended_velocity := velocity
 	move_and_slide()
 	_push_crates(intended_velocity)
@@ -277,7 +315,9 @@ func _on_button_pressed() -> void:
 
 func _on_local_hit_range_body_entered(body: Node2D) -> void:
 	var weapon := Inventory.equipped_Item
-	if body == self or weapon == null or weapon.ranged:
+	if body == self or weapon == null:
+		return
+	if weapon.ranged or weapon.is_consumable() or weapon.can_move_crates:
 		return
 	if body.has_method("take_damage"):
 		body.take_damage(weapon.damage)

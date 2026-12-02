@@ -10,7 +10,11 @@
 [ext_resource type="SpriteFrames" uid="uid://v6j50drhsop3" path="res://sprite_variants/blue_sprite_frames.tres" id="7_kxkht"]
 [ext_resource type="SpriteFrames" uid="uid://dhwr564rv3pl7" path="res://sprite_variants/green_sprite_frames.tres" id="8_2xi2s"]
 [ext_resource type="PackedScene" uid="uid://dum185mvn4ir5" path="res://scenes/moveable_object.tscn" id="8_7go0n"]
+[ext_resource type="PackedScene" uid="uid://b4selg0xrv4qc" path="res://scenes/item_drop.tscn" id="8_qift3"]
+[ext_resource type="Resource" uid="uid://cbf0e6w5pjtry" path="res://assets/items/health_bottle.tres" id="9_g5ixj"]
 [ext_resource type="PackedScene" uid="uid://bix3l1pi0qcnc" path="res://scenes/pressure_plate.tscn" id="9_kxkht"]
+[ext_resource type="Resource" uid="uid://ty83b0qng0fj" path="res://assets/items/magic_bottle.tres" id="9_vbaau"]
+[ext_resource type="Resource" uid="uid://c77imm8xtt3l5" path="res://assets/items/glove.tres" id="15_cov18"]
 
 [node name="World" type="Node2D" unique_id=264422682]
 script = ExtResource("3_demo")
@@ -28,7 +32,7 @@ tile_map_data = PackedByteArray("AAAaABAAAAAHAAMAAAAaABEAAAAHAAMAAAAaABIAAAAHAAM
 tile_set = ExtResource("1_olt8n")
 
 [node name="Decoration" type="TileMapLayer" parent="." unique_id=1248860389]
-tile_map_data = PackedByteArray("AAAaABAAAAAMAAIAAAAcABAAAAAMAAIAAAAcAA8AAAAMAAEAAAAaAA8AAAAMAAEAAAAaABkAAAABAAEAAAAcABkAAAABAAEAAAAbAA8AAAAKAAAAAAAbACMAAAANAAAAAAAaACkAAAABAAEAAAAcACkAAAABAAEAAAAaACMAAAABAAEAAAAcACMAAAABAAEAAAAuACEAAAAMAAQAAAAnACUAAAAMAAQAAAApACIAAAABAAEAAAApACAAAAABAAEAAAApACEAAAAEAAIAAAAbABkAAAANAAAAAAA=")
+tile_map_data = PackedByteArray("AAAaABAAAAAMAAIAAAAcABAAAAAMAAIAAAAcAA8AAAAMAAEAAAAaAA8AAAAMAAEAAAAaABkAAAABAAEAAAAcABkAAAABAAEAAAAbAA8AAAAKAAAAAAAbACMAAAANAAAAAAAaACkAAAABAAEAAAAcACkAAAABAAEAAAAaACMAAAABAAEAAAAcACMAAAABAAEAAAAuACEAAAAMAAQAAAApACIAAAABAAEAAAApACAAAAABAAEAAAApACEAAAAEAAIAAAAbABkAAAANAAAAAAAlABUAAAAMAAQAAAA=")
 tile_set = ExtResource("1_olt8n")
 script = ExtResource("3_m15qw")
 
@@ -40,14 +44,20 @@ decoration = NodePath("../Decoration")
 [node name="Slime_room1" parent="." unique_id=527563956 groups=["encounter_enemies"] instance=ExtResource("4_4ccfe")]
 position = Vector2(240, 560)
 animation = ExtResource("8_2xi2s")
+item_drop_scene = ExtResource("8_qift3")
+drop_item = ExtResource("9_g5ixj")
 
 [node name="Slime_room2" parent="." unique_id=1859045247 groups=["encounter_enemies"] instance=ExtResource("4_4ccfe")]
 position = Vector2(264, 608)
 animation = ExtResource("8_2xi2s")
+item_drop_scene = ExtResource("8_qift3")
+drop_item = ExtResource("9_vbaau")
 
 [node name="Slime_room3" parent="." unique_id=1429956630 groups=["encounter_enemies"] instance=ExtResource("4_4ccfe")]
 position = Vector2(288, 560)
 animation = ExtResource("8_2xi2s")
+item_drop_scene = ExtResource("8_qift3")
+drop_item = ExtResource("9_g5ixj")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=752413793]
 stream = ExtResource("6_0q2lx")
@@ -108,16 +118,18 @@ position = Vector2(400, 442)
 speed = 35.0
 max_health = 10.5
 attack_cooldown = 1.8
-attack_damage = 2
 animation = ExtResource("7_kxkht")
+item_drop_scene = ExtResource("8_qift3")
+drop_item = ExtResource("9_vbaau")
 
 [node name="SlimeBlue2" parent="." unique_id=587527159 instance=ExtResource("4_4ccfe")]
 position = Vector2(483, 445)
 speed = 35.0
 max_health = 10.5
 attack_cooldown = 1.8
-attack_damage = 2
 animation = ExtResource("7_kxkht")
+item_drop_scene = ExtResource("8_qift3")
+drop_item = ExtResource("15_cov18")
 
 [connection signal="pressed" from="GlobalHUD/Root/Status/Row/MenuButton" to="." method="return_to_menu"]
 [connection signal="pressed_changed" from="PressurePlate" to="." method="_on_pressure_plate_pressed_changed"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cbf0e6w5pjtry"]
+
+[ext_resource type="Texture2D" uid="uid://p24yomw0bnsf" path="res://assets/images/items/items0.png" id="1_5xpie"]
+[ext_resource type="Script" uid="uid://ctmsct7cr8swj" path="res://Items.gd" id="2_m8vjt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by2d8"]
+atlas = ExtResource("1_5xpie")
+region = Rect2(0, 32, 16, 16)
+
+[resource]
+script = ExtResource("2_m8vjt")
+item_name = "Heath Bottle"
+description = "Restores some health"
+icon = SubResource("AtlasTexture_by2d8")
+health_restore = 1
+metadata/_custom_type_script = "uid://ctmsct7cr8swj"

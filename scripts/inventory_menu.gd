@@ -23,20 +23,34 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not visible and (get_tree().paused or get_parent().is_game_over):
 		return
 		
-	visible = not visible
-	get_tree().paused = visible
 	if visible:
+		close_inventory()
+	else:
+		visible = true
+		get_tree().paused = true
 		update_inventory()
-	get_viewport().set_input_as_handled()
 
-func show_item(item: Item):
+func show_item(item: Item) -> void:
 	equip.visible = true
 	selected_item = item
 	description.text = "Item: " + item.item_name + "\n\n" + item.description
-	attack_label.text = "Damage: " + str(item.damage)
+
+	if item.health_restore > 0:
+		attack_label.text = "Restores %d health | %d in inventory" % [
+			item.health_restore, Inventory.quantity(item)
+		]
+	elif item.magic_restore > 0:
+		attack_label.text = "Restores %d magic | %d in inventory" % [
+			item.magic_restore, Inventory.quantity(item)
+		]
+	elif item.can_move_crates:
+		attack_label.text = "Equip to push and pull crates."
+	else:
+		attack_label.text = "Damage: " + str(item.damage)
 
 func update_inventory():
 	for child in item_grid.get_children():
+		item_grid.remove_child(child)
 		child.queue_free()
 
 	for item in Inventory.items:
