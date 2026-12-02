@@ -7,8 +7,13 @@ var _weights: Dictionary = {}
 
 
 func _ready() -> void:
+	add_to_group("pressure_plates")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
+
+func is_pressed() -> bool:
+	return not _weights.is_empty()
 
 
 func _on_body_entered(body: Node2D) -> void:

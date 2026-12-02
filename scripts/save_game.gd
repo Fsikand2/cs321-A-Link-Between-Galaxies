@@ -28,6 +28,8 @@ func read_data() -> Dictionary:
 
 	if not _is_whole_number(data["keys"], 0) or not data.get("game_over") is bool:
 		return {}
+	if data.has("level_complete") and not data["level_complete"] is bool:
+		return {}
 	for field in ["health", "magic"]:
 		if data.has(field) and not _is_whole_number(data[field], 0):
 			return {}
