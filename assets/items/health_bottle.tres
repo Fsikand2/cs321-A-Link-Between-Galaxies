@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://cbf0e6w5pjtry"]
 
 [ext_resource type="Texture2D" uid="uid://p24yomw0bnsf" path="res://assets/images/items/items0.png" id="1_5xpie"]
-[ext_resource type="Script" uid="uid://ctmsct7cr8swj" path="res://Items.gd" id="2_m8vjt"]
+[ext_resource type="Script" uid="uid://ctmsct7cr8swj" path="res://scripts/Items.gd" id="2_m8vjt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_by2d8"]
 atlas = ExtResource("1_5xpie")
