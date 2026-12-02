@@ -102,7 +102,7 @@ grow_vertical = 0
 
 [node name="ControlsPanel" type="Label" parent="GlobalHUD/Root/Controls" unique_id=1768882847]
 layout_mode = 2
-text = "Arrows - Move     X - Interact     Z - Shoot"
+text = "Arrows - Move     X - Interact     Z - Shoot     Tab - Inventory"
 
 [node name="Moveable_Object" parent="." unique_id=1056295435 instance=ExtResource("8_7go0n")]
 position = Vector2(663, 382)
