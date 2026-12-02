@@ -5,6 +5,8 @@ const PLAYER_MARGIN := Vector2(8, 10)
 const REWARD_CELL := Vector2i(16, 33)
 const REWARD_ATLAS_COORDS := Vector2i(13, 3)
 const OLD_PRESSURE_PLATE := [27, 35]
+# The chest behind the pressure-plate door.
+const PUZZLE_CHEST_CELL := Vector2i(46, 33)
 const ITEM_DROP_SCENE := preload("res://scenes/item_drop.tscn")
 const CRATE_GLOVE := preload("res://assets/items/glove.tres")
 const MENU_SCENE := "res://scenes/home_menu.tscn"
@@ -21,6 +23,9 @@ var active_plates: Array[bool] = [false, false]
 var remaining_enemies := 0
 var plate_door_unlocked := false
 var objective_label: Label
+# Whether the player has / has equipped the glove, so the objective can update
+# when either changes (picking up items has no signal to listen to).
+var _last_glove_state := []
 
 
 func _ready() -> void:
@@ -96,6 +101,7 @@ func update_door() -> void:
 		plate_door_unlocked = true
 		player.pickup_success.play()
 		decoration.set_plate_door_open(true)
+		_update_objective()
 
 func _exit_tree() -> void:
 	get_tree().auto_accept_quit = true
@@ -117,6 +123,11 @@ func _physics_process(_delta: float) -> void:
 		PLAYABLE_BOUNDS.position + PLAYER_MARGIN,
 		PLAYABLE_BOUNDS.end - PLAYER_MARGIN
 	)
+
+	var glove_state := [Inventory.has_item(CRATE_GLOVE), Inventory.equipped_Item == CRATE_GLOVE]
+	if glove_state != _last_glove_state:
+		_last_glove_state = glove_state
+		_update_objective()
 
 
 func return_to_menu() -> void:
@@ -182,10 +193,22 @@ func _update_objective() -> void:
 		if decoration.kind_at(cell) == DungeonTiles.DOOR:
 			doors_left += 1
 
+	var puzzle_chest_waiting := decoration.kind_at(PUZZLE_CHEST_CELL) == DungeonTiles.CHEST
+
 	if doors_left == 0:
 		objective_label.text = "Objective: Reach the dungeon entrance"
 	elif player.keys >= 1:
 		objective_label.text = "Objective: Use your key on a locked door (%d left)" % doors_left
+	elif puzzle_chest_waiting and not plate_door_unlocked:
+		# Walk the player through the pressure-plate puzzle one step at a time.
+		if not Inventory.has_item(CRATE_GLOVE):
+			objective_label.text = "Objective: Get the Power Glove from the blue slime"
+		elif Inventory.equipped_Item != CRATE_GLOVE:
+			objective_label.text = "Objective: Equip the Power Glove (Tab) to move the crate"
+		else:
+			objective_label.text = "Objective: Push the crate onto a plate and stand on the other"
+	elif puzzle_chest_waiting:
+		objective_label.text = "Objective: Open the chest behind the sealed door"
 	else:
 		objective_label.text = "Objective: Find a key in a chest"
 
