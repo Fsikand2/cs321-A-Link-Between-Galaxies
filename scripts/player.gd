@@ -78,14 +78,12 @@ func _pull_grabbed_crate(intended_velocity: Vector2) -> void:
 		grabbed_crate.apply_central_force(
 			pull_direction * crate_pull_force * pull_amount
 		)
+		if grabbed_crate.has_method("mark_pushed"):
+				grabbed_crate.call("mark_pushed")
 
 func _ready() -> void:
 	$PlayerHUD/PlayerInfo/HealthBar.max_value = MAX_HEALTH
 	hitbox_shape.disabled = true
-	
-	Inventory.add_item(
-		preload("res://assets/items/FireWand.tres")
-	)
 	Inventory.add_item(
 		preload("res://assets/items/Sword.tres")
 	)
@@ -234,7 +232,20 @@ func process_interaction() -> void:
 			keys += 1
 			decoration.remove_cell(ahead)
 			pickup_success.play()
-		DungeonTiles.EMPTY, DungeonTiles.PRESSURE_PLATE:
+		DungeonTiles.DOOR:
+			if(keys >= 1 && decoration.kind_at(ahead) == DungeonTiles.DOOR):
+				keys -= 1
+				decoration.remove_cell(ahead)
+				pickup_success.play()
+			else:
+				failure.play()
+		DungeonTiles.SPECIAL_CHEST:
+			var firewand = preload("res://assets/items/FireWand.tres")
+			Inventory.add_item(firewand)
+			Inventory.equipped_Item = firewand
+			equip_item(firewand)
+			decoration.remove_cell(Vector2i(16, 33))
+		DungeonTiles.EMPTY:
 			return
 		_:
 			failure.play()

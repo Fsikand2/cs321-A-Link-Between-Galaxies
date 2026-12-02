@@ -4,8 +4,9 @@ extends TileMapLayer
 const EMPTY := -1
 const CHEST := 1
 const EXIT := 3
-const PRESSURE_PLATE := 4
+const DOOR := 4
 const PLATE_DOOR := 2
+const SPECIAL_CHEST := 6
 const INTERACTION_DATA := "chests"
 
 var removed_cells: Array = []
@@ -24,7 +25,6 @@ func _ready() -> void:
 			_door_atlas_coords = get_cell_atlas_coords(cell)
 			_door_alternative = -1
 			break
-
 
 func set_plate_door_open(is_open: bool) -> void:
 	if _door_source_id == -1:

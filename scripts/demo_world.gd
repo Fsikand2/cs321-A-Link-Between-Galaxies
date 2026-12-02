@@ -3,7 +3,7 @@ extends Node2D
 const PLAYABLE_BOUNDS := Rect2(54, 96, 688, 576)
 const PLAYER_MARGIN := Vector2(8, 10)
 const REWARD_CELL := Vector2i(16, 33)
-const REWARD_ATLAS_COORDS := Vector2i(12, 4)
+const REWARD_ATLAS_COORDS := Vector2i(13, 3)
 const MENU_SCENE := "res://scenes/home_menu.tscn"
 
 @onready var player = $Player
@@ -50,6 +50,7 @@ func update_door() -> void:
 
 	if active_plates[0] and active_plates[1]:
 		plate_door_unlocked = true
+		player.pickup_success.play()
 		decoration.set_plate_door_open(true)
 
 func _exit_tree() -> void:

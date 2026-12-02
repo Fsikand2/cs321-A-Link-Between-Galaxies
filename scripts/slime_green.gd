@@ -5,16 +5,16 @@ signal died
 @export var speed: float = 25.0
 @export var max_health: float = 5.5
 @export var attack_cooldown: float = 2.0
-@export var attack_damage: int = 1
+@export var attack_damage: float = 1.0
+@export var animation: SpriteFrames
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detection_area: Area2D = $DetectArea
 @onready var attack_area: Area2D = $AttackArea
 @onready var collision: CollisionShape2D = $CollisionShape2D
-
 @onready var health_bar: ProgressBar = $HealthBar
 
-var health: int
+var health: float
 var player: Node2D = null
 var cooldown: float = 0.0
 
@@ -28,6 +28,7 @@ func _ready() -> void:
 	health = max_health
 	health_bar.max_value = max_health
 	health_bar.value = health
+	sprite.sprite_frames = animation
 	sprite.play("Idle")
 
 	detection_area.body_entered.connect(_on_player_detected)
