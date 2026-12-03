@@ -1,0 +1,1108 @@
+{
+  "frames": [
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_00.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "ba32de2b5d17ea42",
+        "index": 0,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Destroyed_East_01.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 62,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "d99535d14a758507",
+        "index": 1,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_02.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 124,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "1c18ff31595c7bb3",
+        "index": 2,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_03.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 186,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "8933a2b67d463dd4",
+        "index": 3,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Destroyed_East_04.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 248,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "f29bc67a22386544",
+        "index": 4,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_05.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 310,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "442715c7c9dde8e0",
+        "index": 5,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_06.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 372,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "77d0a8a609cc506b",
+        "index": 6,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Destroyed_East_07.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 434,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "ab253d91641b0545",
+        "index": 7,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_08.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 496,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "f1496a981afbd391",
+        "index": 8,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_09.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 558,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "28c64c2236a8fb4e",
+        "index": 9,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Destroyed_East_10.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 620,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "406e6dcdd8ba3afe",
+        "index": 10,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Destroyed_East_11.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 682,
+        "y": 0
+      },
+      "pixor": {
+        "action": "Destroyed",
+        "degrees": 90.0,
+        "id": "24caf39d88f54a9a",
+        "index": 11,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Destroyed_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fire_East_00.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 40
+      },
+      "pixor": {
+        "action": "Fire",
+        "degrees": 90.0,
+        "id": "e36151acf46236ba",
+        "index": 0,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fire_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Fire_East_01.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 62,
+        "y": 40
+      },
+      "pixor": {
+        "action": "Fire",
+        "degrees": 90.0,
+        "id": "61d159ccaf7c757f",
+        "index": 1,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fire_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fire_East_02.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 124,
+        "y": 40
+      },
+      "pixor": {
+        "action": "Fire",
+        "degrees": 90.0,
+        "id": "f9768c02bb7f630b",
+        "index": 2,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fire_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fire_East_03.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 186,
+        "y": 40
+      },
+      "pixor": {
+        "action": "Fire",
+        "degrees": 90.0,
+        "id": "27850d761ffd7c5c",
+        "index": 3,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fire_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Fire_East_04.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 248,
+        "y": 40
+      },
+      "pixor": {
+        "action": "Fire",
+        "degrees": 90.0,
+        "id": "20d7baf37c5c13ec",
+        "index": 4,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fire_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fire_East_05.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 310,
+        "y": 40
+      },
+      "pixor": {
+        "action": "Fire",
+        "degrees": 90.0,
+        "id": "67df1b1c0576ccb8",
+        "index": 5,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fire_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fly_East_00.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "69ead861b7cffef6",
+        "index": 0,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Fly_East_01.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 62,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "61f0df7b92079afb",
+        "index": 1,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fly_East_02.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 124,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "57ab1d65ba4fb40f",
+        "index": 2,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fly_East_03.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 186,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "43fe93ac3f0eb688",
+        "index": 3,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Fly_East_04.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 248,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "32ff564d880d4b10",
+        "index": 4,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fly_East_05.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 310,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "d5a78d706b651774",
+        "index": 5,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Fly_East_06.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 372,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "cae2764d1c277147",
+        "index": 6,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Fly_East_07.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 434,
+        "y": 80
+      },
+      "pixor": {
+        "action": "Fly",
+        "degrees": 90.0,
+        "id": "849d4480a7e236f1",
+        "index": 7,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Fly_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Hurt_East_00.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 120
+      },
+      "pixor": {
+        "action": "Hurt",
+        "degrees": 90.0,
+        "id": "8ce31ef3a0ac27b1",
+        "index": 0,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Hurt_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 84,
+      "filename": "shade-fighter_Hurt_East_01.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 62,
+        "y": 120
+      },
+      "pixor": {
+        "action": "Hurt",
+        "degrees": 90.0,
+        "id": "46d11422f1549c80",
+        "index": 1,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Hurt_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Hurt_East_02.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 124,
+        "y": 120
+      },
+      "pixor": {
+        "action": "Hurt",
+        "degrees": 90.0,
+        "id": "415af291f4d1a244",
+        "index": 2,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Hurt_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    },
+    {
+      "duration": 83,
+      "filename": "shade-fighter_Hurt_East_03.png",
+      "frame": {
+        "h": 40,
+        "w": 62,
+        "x": 186,
+        "y": 120
+      },
+      "pixor": {
+        "action": "Hurt",
+        "degrees": 90.0,
+        "id": "08a5c79ad94f9a43",
+        "index": 3,
+        "pivot": {
+          "x": 33,
+          "y": 23
+        },
+        "side": "East",
+        "tag": "Hurt_East"
+      },
+      "rotated": false,
+      "sourceSize": {
+        "h": 40,
+        "w": 62
+      },
+      "spriteSourceSize": {
+        "h": 40,
+        "w": 62,
+        "x": 0,
+        "y": 0
+      },
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "Pixor",
+    "format": "I8",
+    "frameTags": [
+      {
+        "color": "#000000ff",
+        "direction": "forward",
+        "from": 0,
+        "name": "Destroyed_East",
+        "to": 11
+      },
+      {
+        "color": "#000000ff",
+        "direction": "forward",
+        "from": 12,
+        "name": "Fire_East",
+        "to": 17
+      },
+      {
+        "color": "#000000ff",
+        "direction": "forward",
+        "from": 18,
+        "name": "Fly_East",
+        "to": 25
+      },
+      {
+        "color": "#000000ff",
+        "direction": "forward",
+        "from": 26,
+        "name": "Hurt_East",
+        "repeat": "1",
+        "to": 29
+      }
+    ],
+    "image": "shade-fighter_32px_side_outline_lit.png",
+    "layers": [
+      {
+        "blendMode": "normal",
+        "name": "final",
+        "opacity": 255
+      }
+    ],
+    "pixor": {
+      "cell": {
+        "h": 40,
+        "w": 62
+      },
+      "emission": "s_emission.png",
+      "hits": {
+        "Hurt_East": 0
+      },
+      "pivot": {
+        "x": 33,
+        "y": 23
+      }
+    },
+    "scale": "1",
+    "size": {
+      "h": 160,
+      "w": 744
+    },
+    "slices": [
+      {
+        "color": "#0000ffff",
+        "keys": [
+          {
+            "bounds": {
+              "h": 40,
+              "w": 62,
+              "x": 0,
+              "y": 0
+            },
+            "frame": 0,
+            "pivot": {
+              "x": 33,
+              "y": 23
+            }
+          }
+        ],
+        "name": "pivot"
+      }
+    ],
+    "version": "2.4.0"
+  }
+}

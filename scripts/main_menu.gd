@@ -5,7 +5,7 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	SaveGame.data_to_load = {}
-	get_tree().change_scene_to_file("res://scenes/testworld.tscn")
+	get_tree().change_scene_to_file("res://scenes/intro.tscn")
 
 func _on_load_pressed() -> void:
 	SaveGame.data_to_load = SaveGame.read_data()

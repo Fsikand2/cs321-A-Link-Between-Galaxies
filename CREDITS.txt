@@ -1,0 +1,14 @@
+INTRO ART
+
+Ringed planet, Shade Fighter, and medium explosion by Frakassets:
+https://frakassets.itch.io/
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Original sprite sheets are included unchanged. Selected animation frames
+are scaled and layered for the intro. The starfield and laboratory
+silhouette are drawn separately in the intro.
+
+Original license and asset documentation: assets/intro/LICENSE.txt and
+assets/intro/README.txt.
