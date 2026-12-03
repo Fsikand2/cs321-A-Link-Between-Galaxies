@@ -85,6 +85,7 @@ Setup and run instructions will be added after we select the engine and create t
 
 ## Credits
 PetriCake Games for the tile map set, https://petricakegames.itch.io/cosmic-lilac
+Frakassets for ship and planet assets, https://frakassets.itch.io/free-space-shooter-pack
 
 ## Course
 
